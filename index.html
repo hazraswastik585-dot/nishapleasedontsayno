@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Cinematic Production for Nisha Ji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #05070a;
+            --navy-deep: #0a0e17;
+            --accent-red: #e63946;
+            --moon-glow: #fdfcf0;
+            --text-main: #e0e0e0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- BACKGROUND ELEMENTS --- */
+
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        #star-field {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--moon-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 40px 10px rgba(253, 252, 240, 0.2);
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .moon:active { transform: scale(0.9); }
+
+        .spider-web {
+            position: fixed;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- LAYOUT --- */
+
+        .screen {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        /* --- TYPOGRAPHY --- */
+
+        h1 {
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .sub-tag {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--accent-red);
+        }
+
+        /* --- CARDS & BUTTONS --- */
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            margin: 1rem 0;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            background: white;
+            color: black;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .btn-red {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* --- POEM AREA --- */
+
+        #poem-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .poem-line {
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease;
+        }
+
+        .poem-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- MODAL --- */
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--navy-deep);
+            border: 2px solid var(--accent-red);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 320px;
+            position: relative;
+        }
+
+        .status-badge {
+            background: var(--accent-red);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CREDITS --- */
+        .credit-scroll {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .credit-text {
+            animation: scrollUp 10s linear forwards;
+        }
+
+        @keyframes scrollUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(-100%); }
+        }
+
+        /* --- TOAST --- */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            background: rgba(255,255,255,0.9);
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <div id="star-field"></div>
+    <div class="spider-web"></div>
+
+    <div class="moon" id="moon" onclick="handleMoonClick()"></div>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen">
+        <div class="glass-card">
+            <h1>GOOD NIGHT,<br>NISHA JI 🌙</h1>
+            <p class="sub-tag">one completely unnecessary cinematic production</p>
+            <button onclick="startMovie()">ENTER THE MOVIE 🎬</button>
+        </div>
+    </section>
+
+    <!-- POEM SCREEN -->
+    <section id="poem-screen" class="screen hidden">
+        <div id="poem-container">
+            <!-- Lines injected by JS -->
+        </div>
+        <button id="next-btn" class="hidden" onclick="revealNextChunk()">CONTINUE 🍿</button>
+    </section>
+
+    <!-- FINAL SCREEN -->
+    <section id="final-screen" class="screen hidden">
+        <div class="glass-card">
+            <h2 style="letter-spacing: 5px; margin-bottom: 1rem;">END CREDITS 🎬</h2>
+            <div class="credit-scroll">
+                <div class="credit-text">
+                    <p style="margin-bottom: 2rem;"><b>Nisha Ji</b><br>As Herself / Reviewer</p>
+                    <p style="margin-bottom: 2rem;"><b>Me</b><br>Director / Writer / Tired Person</p>
+                    <p style="margin-bottom: 2rem;"><b>The Moon</b><br>Supporting Role</p>
+                    <p style="margin-bottom: 2rem;"><b>Sleep</b><br>Missing in Action</p>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">thank you for attending this completely unnecessary three-minute cinematic experience.</p>
+            <button class="btn-red" onclick="showPostCredit()">OPEN POST-CREDIT SCENE 👀</button>
+        </div>
+    </section>
+
+    <!-- CLASSIFIED MODAL -->
+    <div id="classified-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="status-badge">🚨 CLASSIFIED 🚨</div>
+            <h2 style="color: white; margin-bottom: 0.5rem;">15 AUGUST</h2>
+            <p style="opacity: 0.8; font-size: 0.9rem;">Status: suspicious.</p>
+            <button onclick="investigate()">Investigate 👀</button>
+        </div>
+    </div>
+
+    <!-- INVESTIGATION RESULTS MODAL -->
+    <div id="investigation-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="border-style: dashed;">
+            <p style="margin-bottom: 1rem;">A certain friendly neighbourhood hero may or may not be involved. 🕷️</p>
+            <div style="text-align: left; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
+                <p>Further investigation requires:</p>
+                <p>🍿 Popcorn</p>
+                <p>🎬 A theatre</p>
+                <p>🕷️ Spider-Man</p>
+                <p>📅 15 August</p>
+            </div>
+            <p style="margin-top: 1rem; font-style: italic; font-size: 0.8rem;">Strictly for research purposes, obviously.</p>
+            <button onclick="closeModals()">Close File</button>
+        </div>
+    </div>
+
+    <!-- POST CREDIT MODAL -->
+    <div id="post-credit-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 350px;">
+            <p class="handwritten" style="margin-bottom: 1rem;">Okay fine.</p>
+            <p style="font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">If you're free on 15th August, maybe we could actually go watch the Spider-Man movie. 😭<br><br>No pressure. Just a highly scientific investigation into the current state of cinema.</p>
+            <div style="display: flex; gap: 10px; flex-direction: column;">
+                <button style="margin-top: 0; background: #2ecc71; color: white;" onclick="finalChoice('fun')">Sounds fun 👀</button>
+                <button style="margin-top: 0; background: #555; color: white;" onclick="finalChoice('auth')">I need to consult the authorities 😭</button>
+            </div>
+            <div id="final-response" class="hidden" style="margin-top: 1.5rem; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const poemChunks = [
+            ["The moon is out, the stars are bright,", "and I should probably be sleeping tonight—", "but apparently my brain has declared", "that sleep is a problem for tomorrow. 😭"],
+            ["Your smile is a plot twist,", "your nainon deserve their own review,", "and somehow I’ve spent half the night", "writing nonsense instead of saying goodnight to you."],
+            ["Anyway, enough cinema for today—", "before I start behaving like a rejected poet", "who got rejected by poetry too. 😭"],
+            ["Sleep well,", "dream peacefully,", "and wake up slightly less chaotic than usual—", "because one chaotic person in this friendship", "is already more than enough."],
+            ["Oh, and 15th August…"], // Trigger for modal
+            ["I’m not suggesting anything.", "I’m merely observing", "that there happens to be a certain", "Spider-Man movie", "occupying a perfectly reasonable amount of space", "in the calendar that day. 🕷️🎬"],
+            ["So if you're free,", "perhaps we could investigate this", "very serious cinematic matter", "with popcorn, overpriced theatre food,", "and appropriate academic sincerity."],
+            ["Strictly educational, obviously.", "For research purposes.", "CBSE-level fieldwork.", "Very important study. 😭"],
+            ["No pressure, no conspiracy,", "and absolutely no hidden agenda."],
+            ["I am simply a citizen", "concerned about the state of cinema."],
+            ["Good nighttt, Nisha ji. 🌙"],
+            ["Now sleep before I turn this goodnight", "into a three-hour director’s cut. 😭"]
+        ];
+
+        let currentChunk = 0;
+        let moonClicks = 0;
+
+        // --- STAR FIELD ---
+        function createStars() {
+            const field = document.getElementById('star-field');
+            const count = window.innerWidth < 600 ? 50 : 100;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 1;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.animationDelay = `${delay}s`;
+                
+                field.appendChild(star);
+            }
+        }
+        createStars();
+
+        // --- NAVIGATION ---
+        function startMovie() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('poem-screen').classList.remove('hidden');
+            revealNextChunk();
+        }
+
+        async function revealNextChunk() {
+            const container = document.getElementById('poem-container');
+            const nextBtn = document.getElementById('next-btn');
+            
+            nextBtn.classList.add('hidden');
+            container.innerHTML = ''; // Clear previous for focus
+
+            const lines = poemChunks[currentChunk];
+            
+            for (let i = 0; i < lines.length; i++) {
+                const p = document.createElement('p');
+                p.className = 'poem-line';
+                p.innerHTML = lines[i];
+                container.appendChild(p);
+                
+                // Small delay for cinematic feel
+                await new Promise(r => setTimeout(r, 100));
+                p.classList.add('visible');
+                await new Promise(r => setTimeout(r, 800));
+            }
+
+            // Special handling for the 15th August cliffhanger
+            if (lines[0].includes("Oh, and 15th August…")) {
+                setTimeout(() => {
+                    document.getElementById('classified-modal').classList.remove('hidden');
+                }, 1000);
+            } else if (currentChunk < poemChunks.length - 1) {
+                currentChunk++;
+                nextBtn.classList.remove('hidden');
+            } else {
+                // End of poem
+                setTimeout(() => {
+                    document.getElementById('poem-screen').classList.add('hidden');
+                    document.getElementById('final-screen').classList.remove('hidden');
+                }, 2000);
+            }
+        }
+
+        // --- MODAL LOGIC ---
+        function investigate() {
+            document.getElementById('classified-modal').classList.add('hidden');
+            document.getElementById('investigation-modal').classList.remove('hidden');
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.add('hidden'));
+            currentChunk++;
+            revealNextChunk();
+        }
+
+        function showPostCredit() {
+            document.getElementById('post-credit-modal').classList.remove('hidden');
+        }
+
+        function finalChoice(type) {
+            const resp = document.getElementById('final-response');
+            resp.classList.remove('hidden');
+            if (type === 'fun') {
+                resp.innerHTML = "Excellent. The research department will be notified. 🫡🍿";
+                resp.style.color = "#2ecc71";
+            } else {
+                resp.innerHTML = "Understandable. The committee shall reconvene. 😭";
+                resp.style.color = "#e63946";
+            }
+        }
+
+        // --- EASTER EGG ---
+        function handleMoonClick() {
+            moonClicks++;
+            if (moonClicks === 5) {
+                showToast("Okay Batman, that's enough clicking. 😭");
+            } else if (moonClicks === 10) {
+                showToast("You've officially broken the website. Congratulations.");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
